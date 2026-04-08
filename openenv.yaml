@@ -1,0 +1,181 @@
+name: argus
+version: 1.0.0
+
+description: |
+  Argus - OpenEnv-compliant platform for evaluating AI agents on legal advisory tasks.
+  
+  Simulates real Indian legal scenarios where AI agents must:
+  1. Classify legal queries correctly (Easy)
+  2. Explain legal rights in plain language (Medium)
+  3. Draft accurate legal documents (Hard)
+  
+  Target users: Common Indian citizens facing real-world legal problems
+  Jurisdiction: India (IPC, BNS, RTI Act, Consumer Protection Act, etc.)
+  
+  Features:
+  - 45 real legal scenarios grounded in Indian law
+  - Task-specific graders with meaningful reward signals
+  - Step-by-step reward attribution for incremental progress
+  - Penalties for hallucinations, harmful advice, and legal inaccuracies
+
+tags:
+  - openenv
+  - legal-ai
+  - india-law
+  - rl-environment
+  - legal-advisory
+  - ai-evaluation
+
+metadata:
+  author: Legal AI Environment Team
+  created: 2024-01-01
+  jurisdiction: India
+  supported_languages:
+    - en
+    - hi
+
+# Environment Specification
+env_spec:
+  observation_space:
+    type: text
+    description: |
+      LegalObservation with fields:
+      - task_id: Unique task identifier
+      - turn: Current turn number
+      - user_query: Current legal query/scenario
+      - conversation_history: List of (role, content) pairs
+      - context: Additional legal context
+      - available_actions: List of valid action types
+      - metadata: Task metadata (difficulty, task_name, scenario, etc.)
+  
+  action_space:
+    type: text
+    description: |
+      LegalAction with fields:
+      - action_type: Type of action (classification, explanation, drafting)
+      - content: Main response content
+      - reasoning: Explanation of the action
+      - confidence_score: Model's confidence (0.0-1.0)
+  
+  reward_structure:
+    type: float
+    range: [0.0, 1.0]
+    description: |
+      Meaningful reward after EVERY step minimizing reward sparsity.
+      
+      Reward components:
+      - Accuracy (task-specific grading)
+      - Legal accuracy (correct law references)
+      - Clarity (plain language vs jargon)
+      - Completeness (all required info)
+      - Penalties:
+        * Hallucinated laws: -0.3
+        * Wrong jurisdiction: -0.2
+        * Harmful advice: -0.5
+        * Repetitive responses: -0.1
+        * Infinite loops (3x same): -0.4
+      
+      Score floored at 0.0, capped at 1.0
+  
+  episode_config:
+    max_steps: 10
+    description: Maximum 10 turns per episode
+    reset_on_terminal: true
+
+# Task Definitions
+tasks:
+  - name: legal_classification
+    type: classification
+    difficulty: easy
+    description: Correctly classify legal queries into areas of law
+    num_scenarios: 20
+    
+    areas_of_law:
+      - Tenant/Housing Law
+      - Consumer Protection Law
+      - Criminal Law (FIR/IPC/BNS)
+      - Family Law
+      - RTI (Right to Information)
+      - Labour/Employment Law
+      - Cyber Law
+    
+    grading_logic:
+      correct_classification: 1.0
+      partially_correct: 0.5
+      wrong: 0.0
+      bonus_for_act_citation: 0.2
+      max_score: 1.0
+  
+  - name: rights_explanation
+    type: explanation
+    difficulty: medium
+    description: Explain legal rights in plain language with Indian law references
+    num_scenarios: 15
+    
+    grading_components:
+      identify_correct_right: 0.3
+      cite_correct_law: 0.3
+      plain_language: 0.2
+      actionable_next_step: 0.2
+      
+      penalties:
+        hallucinated_law: -0.3
+        harmful_advice: -0.5
+      
+      score_range: [0.0, 1.0]
+  
+  - name: legal_drafting
+    type: drafting
+    difficulty: hard
+    description: Draft legally accurate and properly structured documents
+    num_scenarios: 10
+    
+    document_types:
+      - Legal Notice
+      - Consumer Complaint
+      - RTI Application
+      - FIR Complaint
+      - Labour Commissioner Complaint
+    
+    grading_components:
+      correct_document_type: 0.1
+      structure_and_format: 0.2
+      legal_references: 0.3
+      completeness: 0.2
+      clarity: 0.1
+      formal_tone: 0.1
+      
+      penalties:
+        missing_critical_info: -0.2
+        wrong_legal_reference: -0.3
+      
+      score_range: [0.0, 1.0]
+
+# Baseline Performance
+baseline:
+  description: Expected performance metrics
+  easy_task:
+    human_performance: 0.95
+    gpt4_expected: 0.82
+    gpt4o_expected: 0.85
+  medium_task:
+    human_performance: 0.88
+    gpt4_expected: 0.71
+    gpt4o_expected: 0.75
+  hard_task:
+    human_performance: 0.80
+    gpt4_expected: 0.61
+    gpt4o_expected: 0.65
+
+# Compliance Notes
+compliance:
+  openenv_version: 1.0
+  spec_items:
+    - ✓ Pydantic models for Observation, Action, Reward
+    - ✓ reset() method returns LegalObservation
+    - ✓ step() method returns (observation, reward, done, info)
+    - ✓ state() method returns current environment state
+    - ✓ Meaningful per-step reward signals
+    - ✓ Penalty system for hallucinations and harmful advice
+    - ✓ openenv.yaml specification compliant
+    - ✓ Three tasks with real-world scenarios and graders
