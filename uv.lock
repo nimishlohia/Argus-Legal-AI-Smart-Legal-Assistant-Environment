@@ -1,0 +1,44 @@
+version = 1
+requires-python = ">=3.9"
+
+[[package]]
+name = "argus"
+version = "1.0.0"
+source = { editable = "." }
+dependencies = [
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "openai>=1.0.0",
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "requests>=2.30.0",
+    "openenv>=0.2.0",
+]
+
+[[package]]
+name = "pydantic"
+version = "2.0.0"
+
+[[package]]
+name = "python-dotenv"
+version = "1.0.0"
+
+[[package]]
+name = "openai"
+version = "1.0.0"
+
+[[package]]
+name = "fastapi"
+version = "0.104.0"
+
+[[package]]
+name = "uvicorn"
+version = "0.24.0"
+
+[[package]]
+name = "requests"
+version = "2.30.0"
+
+[[package]]
+name = "openenv"
+version = "0.2.0"

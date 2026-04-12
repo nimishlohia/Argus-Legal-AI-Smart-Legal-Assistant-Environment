@@ -1,0 +1,14 @@
+name: Argus
+title: Argus - OpenEnv Compliant Legal AI
+description: An OpenEnv-compliant RL environment for evaluating AI agents on real-world legal advisory tasks in India.
+emoji: ⚖️
+colorFrom: blue
+colorTo: purple
+sdk: docker
+app_port: 7860
+pinned: false
+tags:
+  - openenv
+  - legal-ai
+  - rl-environment
+  - india-law

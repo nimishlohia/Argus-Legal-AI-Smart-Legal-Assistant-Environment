@@ -219,6 +219,15 @@ class LegalHelpEnvironment:
             },
         )
 
+    def close(self) -> None:
+        """
+        Clean up environment resources.
+
+        OpenEnv Spec: close() method for environment cleanup.
+        """
+        # No persistent resources to clean up for this environment
+        pass
+
     def _grade_action(self, action: LegalAction) -> LegalReward:
         """
         Grade the agent's action based on task type.

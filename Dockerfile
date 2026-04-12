@@ -24,13 +24,12 @@ WORKDIR /app
 # Copy Python dependencies from builder
 COPY --from=builder /root/.local /root/.local
 
-# Copy application code
-COPY models.py .
+# Copy application structure
+COPY env/ ./env/
 COPY tasks.py .
-COPY environment.py .
+COPY app.py .
 COPY inference.py .
 COPY openenv.yaml .
-COPY tests/ ./tests/
 
 # Set environment variables
 ENV PATH=/root/.local/bin:$PATH
@@ -39,8 +38,8 @@ ENV PYTHONDONTWRITEBYTECODE=1
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "from environment import LegalHelpEnvironment; print('OK')" || exit 1
+    CMD python -c "from env.environment import LegalHelpEnvironment; print('OK')" || exit 1
 
-# Default command - run inference
+# Default command - run FastAPI app
 ENTRYPOINT ["python"]
-CMD ["inference.py"]
+CMD ["app.py"]

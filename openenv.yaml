@@ -34,6 +34,24 @@ metadata:
     - en
     - hi
 
+# Runtime Configuration
+runtime:
+  type: fastapi
+  entry_point: app:app
+  port: 7860
+  health_check_path: /health
+  
+# Deployment Configuration
+deployment:
+  docker:
+    enabled: true
+    base_image: python:3.11-slim
+    dockerfile: Dockerfile
+  modes:
+    - local
+    - docker
+    - huggingface
+
 # Environment Specification
 env_spec:
   observation_space:

@@ -5,13 +5,13 @@ Tests environment functionality, graders, and compliance with OpenEnv spec.
 """
 
 import pytest
-from models import LegalObservation, LegalAction, LegalReward, RewardBreakdown, EnvironmentState
+from env.models import LegalObservation, LegalAction, LegalReward, RewardBreakdown, EnvironmentState
 from tasks import (
     TaskType, LegalScenario,
     grade_classification, grade_explanation, grade_drafting,
     get_scenarios_by_task_type, get_all_scenarios
 )
-from environment import LegalHelpEnvironment, create_environment, validate_action
+from env.environment import LegalHelpEnvironment, create_environment, validate_action
 
 
 class TestModels:

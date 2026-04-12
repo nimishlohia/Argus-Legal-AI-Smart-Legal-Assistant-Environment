@@ -10,8 +10,8 @@ Main Components:
 - Tasks: 45 legal scenarios with graders
 """
 
-from environment import LegalHelpEnvironment, create_environment, validate_action
-from models import (
+from env.environment import LegalHelpEnvironment, create_environment, validate_action
+from env.models import (
     LegalObservation,
     LegalAction,
     LegalReward,

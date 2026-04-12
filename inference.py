@@ -18,8 +18,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from openai import OpenAI
-from environment import LegalHelpEnvironment
-from models import LegalAction
+from env.environment import LegalHelpEnvironment
+from env.models import LegalAction
 from tasks import TaskType
 
 
